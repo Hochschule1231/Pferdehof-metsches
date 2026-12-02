@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sorgt dafür, dass die Seite auf dem Handy richtig angezeigt wird -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pferdehof Metsches</title>
+  <!-- Verknüpfung zur Design-Datei -->
+  <style>
+/* ============================================
+   DESIGN DER WEBSITE
+   Farben hier oben ändern, dann ändert sich alles.
+   ============================================ */
+:root {
+  --gruen: #2f4a3a;      /* dunkles Grün: Menü, Überschriften */
+  --braun: #8b5e3c;      /* Braun: Knöpfe */
+  --gold: #d9a441;       /* Gold: Akzente */
+  --creme: #f7f1e3;      /* helle Hintergründe */
+  --text: #2b2b2b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+  background: white;
+}
+
+h1, h2, h3 { font-family: Georgia, serif; color: var(--gruen); }
+
+/* ----- Menü oben ----- */
+.kopf {
+  position: sticky;           /* bleibt beim Scrollen oben */
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  background: var(--gruen);
+}
+.logo { color: white; font-weight: bold; font-size: 1.2rem; }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 16px;
+}
+nav a:hover { color: var(--gold); }
+
+/* ----- Großes Banner ----- */
+.banner {
+  text-align: center;
+  padding: 90px 20px;
+  /* Später durch ein Foto ersetzen: background: url("bilder/hof.jpg") center/cover; */
+  background: linear-gradient(135deg, var(--gruen), var(--braun));
+  color: white;
+}
+.banner h1 { color: white; font-size: 2.4rem; margin: 0 0 10px; }
+.banner p { font-size: 1.2rem; }
+
+/* ----- Allgemeine Bereiche ----- */
+.bereich {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+.hell {
+  max-width: none;
+  background: var(--creme);
+}
+.hell > * { max-width: 1000px; margin-left: auto; margin-right: auto; }
+
+/* ----- Knöpfe ----- */
+.knopf {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--gruen);
+  font-weight: bold;
+  font-size: 1rem;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+.knopf:hover { transform: scale(1.05); }
+
+/* ----- Pferde-Karten ----- */
+.karten {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.karte {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.karte .bild { font-size: 4rem; }
+.karte img { width: 100%; border-radius: 10px; }
+
+/* ----- Angebote ----- */
+.angebote { font-size: 1.1rem; padding-left: 20px; }
+.angebote li { margin-bottom: 8px; }
+
+/* ----- Quiz ----- */
+.quiz-box {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 600px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+.versteckt { display: none; }
+
+.fortschritt {
+  height: 10px;
+  background: #e6e0d0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#fortschritt-balken {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+#frage-nummer { color: var(--braun); font-size: 0.9rem; margin-top: 12px; }
+
+#antworten { display: grid; gap: 10px; margin-top: 16px; }
+.antwort {
+  background: var(--creme);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.antwort:hover { border-color: var(--gold); }
+
+.ergebnis-bild { font-size: 5rem; }
+
+/* ----- Fußzeile ----- */
+footer {
+  background: var(--gruen);
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ----- Anpassung fürs Handy ----- */
+@media (max-width: 600px) {
+  .banner h1 { font-size: 1.7rem; }
+  nav a { margin: 0 12px 0 0; }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION (Menü oben) ===== -->
+  <header class="kopf">
+    <div class="logo">🐴 Pferdehof Metsches</div>
+    <nav>
+      <a href="#ueber-uns">Über uns</a>
+      <a href="#pferde">Pferde</a>
+      <a href="#angebote">Angebote</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <!-- ===== STARTBEREICH (großes Banner) ===== -->
+  <section class="banner">
+    <h1>Willkommen auf dem Pferdehof Metsches</h1>
+    <p>Reiten, Natur und ganz viel Pferdeliebe – mitten im Grünen.</p>
+    <a href="#quiz" class="knopf">Finde dein Pferd 🎯</a>
+  </section>
+
+  <!-- ===== ÜBER UNS ===== -->
+  <section id="ueber-uns" class="bereich">
+    <h2>Über uns</h2>
+    <!-- TODO: Eigenen Text über den Hof schreiben -->
+    <p>
+      Unser Hof liegt am Rand von [Ort] und ist seit [Jahr] ein Zuhause für Pferde und Ponys.
+      Bei uns können Kinder und Erwachsene reiten lernen, Pferde pflegen und die Natur genießen.
+    </p>
+  </section>
+
+  <!-- ===== UNSERE PFERDE ===== -->
+  <section id="pferde" class="bereich hell">
+    <h2>Unsere Pferde</h2>
+    <div class="karten">
+      <!-- Jede "karte" ist ein Pferd. Zum Hinzufügen einfach einen Block kopieren. -->
+      <!-- Statt Emoji später ein Foto: <img src="bilder/luna.jpg" alt="Luna"> -->
+      <div class="karte">
+        <div class="bild">🐴</div>
+        <h3>Luna</h3>
+        <p>Haflinger-Stute, 12 Jahre. Ruhig, geduldig und perfekt für Anfänger.</p>
+      </div>
+      <div class="karte">
+        <div class="bild">🐎</div>
+        <h3>Blitz</h3>
+        <p>Araber-Wallach, 8 Jahre. Schnell, mutig und liebt Ausritte im Galopp.</p>
+      </div>
+      <div class="karte">
+        <div class="bild">🦄</div>
+        <h3>Max</h3>
+        <p>Shetlandpony, 10 Jahre. Frech, verspielt und immer für einen Spaß zu haben.</p>
+      </div>
+      <div class="karte">
+        <div class="bild">🖤</div>
+        <h3>Bella</h3>
+        <p>Friesen-Stute, 9 Jahre. Elegant, sanft und eine echte Schönheit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ANGEBOTE ===== -->
+  <section id="angebote" class="bereich">
+    <h2>Unsere Angebote</h2>
+    <ul class="angebote">
+      <li><strong>Reitstunden</strong> für Anfänger und Fortgeschrittene</li>
+      <li><strong>Ponyreiten</strong> für Kinder ab 4 Jahren</li>
+      <li><strong>Ausritte</strong> durch Wald und Wiesen</li>
+      <li><strong>Ferienlager</strong> in den Sommerferien</li>
+    </ul>
+  </section>
+
+  <!-- ===== QUIZ: Welches Pferd passt zu dir? ===== -->
+  <!-- Die Fragen und die Logik stehen in quiz.js -->
+  <section id="quiz" class="bereich hell">
+    <h2>Quiz: Welches Pferd passt zu dir?</h2>
+    <div class="quiz-box">
+      <!-- Startbildschirm -->
+      <div id="quiz-start">
+        <p>Beantworte 5 Fragen und finde heraus, welches unserer Pferde am besten zu dir passt!</p>
+        <button class="knopf" onclick="quizStarten()">Quiz starten</button>
+      </div>
+
+      <!-- Fragebildschirm (wird erst angezeigt, wenn das Quiz läuft) -->
+      <div id="quiz-frage" class="versteckt">
+        <div class="fortschritt"><div id="fortschritt-balken"></div></div>
+        <p id="frage-nummer"></p>
+        <h3 id="frage-text"></h3>
+        <div id="antworten"></div>
+      </div>
+
+      <!-- Ergebnisbildschirm -->
+      <div id="quiz-ergebnis" class="versteckt">
+        <div id="ergebnis-bild" class="ergebnis-bild"></div>
+        <h3 id="ergebnis-titel"></h3>
+        <p id="ergebnis-text"></p>
+        <button class="knopf" onclick="quizStarten()">Nochmal spielen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KONTAKT ===== -->
+  <section id="kontakt" class="bereich">
+    <h2>Kontakt</h2>
+    <!-- TODO: Echte Kontaktdaten eintragen (oder fiktive für das Schulprojekt) -->
+    <p>📍 Musterweg 1, 12345 Musterstadt</p>
+    <p>📞 0123 456789</p>
+    <p>✉️ info@pferdehof-metsches.de</p>
+  </section>
+
+  <footer>
+    <p>© 2026 Pferdehof Metsches – ein Schulprojekt</p>
+  </footer>
+
+  <!-- Verknüpfung zur Quiz-Datei (immer ganz unten) -->
+  <script>
+// ============================================
+// QUIZ: Welches Pferd passt zu dir?
+// So funktioniert's: Jede Antwort gibt einem Pferd einen Punkt.
+// Das Pferd mit den meisten Punkten ist am Ende das Ergebnis.
+// ============================================
+
+// ----- 1. Die Pferde (Ergebnisse) -----
+// Hier könnt ihr Namen, Emoji und Beschreibung ändern.
+const pferde = {
+  luna:  { name: "Luna",  bild: "🐴", text: "Du bist ruhig und geduldig – genau wie Luna! Ihr würdet zusammen entspannte Ausritte genießen." },
+  blitz: { name: "Blitz", bild: "🐎", text: "Du liebst Action und Abenteuer! Mit Blitz galoppierst du über jede Wiese." },
+  max:   { name: "Max",   bild: "🦄", text: "Du bist witzig und verspielt! Max und du würdet nur Unsinn im Kopf haben." },
+  bella: { name: "Bella", bild: "🖤", text: "Du hast Stil und ein großes Herz – Bella ist dein perfektes Match!" }
+};
+
+// ----- 2. Die Fragen -----
+// Jede Antwort hat einen Text und das Pferd, das dafür einen Punkt bekommt.
+// Neue Frage hinzufügen: einfach einen Block { ... } kopieren.
+const fragen = [
+  {
+    frage: "Wie verbringst du am liebsten einen freien Tag?",
+    antworten: [
+      { text: "Gemütlich lesen oder spazieren gehen", pferd: "luna" },
+      { text: "Sport machen oder etwas Neues ausprobieren", pferd: "blitz" },
+      { text: "Mit Freunden rumalbern", pferd: "max" },
+      { text: "Etwas Kreatives machen, z. B. malen", pferd: "bella" }
+    ]
+  },
+  {
+    frage: "Welches Wort beschreibt dich am besten?",
+    antworten: [
+      { text: "Geduldig", pferd: "luna" },
+      { text: "Mutig", pferd: "blitz" },
+      { text: "Lustig", pferd: "max" },
+      { text: "Elegant", pferd: "bella" }
+    ]
+  },
+  {
+    frage: "Wo würdest du am liebsten reiten?",
+    antworten: [
+      { text: "Langsam durch den Wald", pferd: "luna" },
+      { text: "Im Galopp über eine weite Wiese", pferd: "blitz" },
+      { text: "Auf dem Hof, mit vielen Leckerlis", pferd: "max" },
+      { text: "Bei einer Vorführung in der Reithalle", pferd: "bella" }
+    ]
+  },
+  {
+    frage: "Was ist dein Lieblingssnack?",
+    antworten: [
+      { text: "Ein Apfel", pferd: "luna" },
+      { text: "Ein Energieriegel", pferd: "blitz" },
+      { text: "Süßigkeiten – egal welche!", pferd: "max" },
+      { text: "Etwas Schickes, z. B. Macarons", pferd: "bella" }
+    ]
+  },
+  {
+    frage: "Was sagen deine Freunde über dich?",
+    antworten: [
+      { text: "Man kann sich immer auf dich verlassen", pferd: "luna" },
+      { text: "Du hast immer Energie", pferd: "blitz" },
+      { text: "Mit dir wird es nie langweilig", pferd: "max" },
+      { text: "Du hast einen tollen Geschmack", pferd: "bella" }
+    ]
+  }
+];
+
+// ----- 3. Spielstand -----
+let aktuelleFrage = 0;   // welche Frage gerade dran ist
+let punkte = {};         // Punkte für jedes Pferd
+
+// Hilfsfunktion: zeigt genau einen der drei Bildschirme an
+function zeigeBildschirm(id) {
+  ["quiz-start", "quiz-frage", "quiz-ergebnis"].forEach(function (b) {
+    document.getElementById(b).classList.toggle("versteckt", b !== id);
+  });
+}
+
+// ----- 4. Quiz starten -----
+function quizStarten() {
+  aktuelleFrage = 0;
+  punkte = { luna: 0, blitz: 0, max: 0, bella: 0 };
+  zeigeBildschirm("quiz-frage");
+  frageAnzeigen();
+}
+
+// ----- 5. Eine Frage anzeigen -----
+function frageAnzeigen() {
+  const f = fragen[aktuelleFrage];
+
+  document.getElementById("frage-nummer").textContent =
+    "Frage " + (aktuelleFrage + 1) + " von " + fragen.length;
+  document.getElementById("frage-text").textContent = f.frage;
+
+  // Fortschrittsbalken anpassen
+  const prozent = (aktuelleFrage / fragen.length) * 100;
+  document.getElementById("fortschritt-balken").style.width = prozent + "%";
+
+  // Antwort-Knöpfe erzeugen
+  const box = document.getElementById("antworten");
+  box.innerHTML = "";
+  f.antworten.forEach(function (a) {
+    const knopf = document.createElement("button");
+    knopf.className = "antwort";
+    knopf.textContent = a.text;
+    knopf.onclick = function () { antwortGewaehlt(a.pferd); };
+    box.appendChild(knopf);
+  });
+}
+
+// ----- 6. Wenn eine Antwort geklickt wird -----
+function antwortGewaehlt(pferd) {
+  punkte[pferd]++;          // Punkt für dieses Pferd
+  aktuelleFrage++;          // zur nächsten Frage
+
+  if (aktuelleFrage < fragen.length) {
+    frageAnzeigen();
+  } else {
+    ergebnisZeigen();
+  }
+}
+
+// ----- 7. Ergebnis berechnen und anzeigen -----
+function ergebnisZeigen() {
+  // Das Pferd mit den meisten Punkten finden
+  let gewinner = "luna";
+  for (const p in punkte) {
+    if (punkte[p] > punkte[gewinner]) {
+      gewinner = p;
+    }
+  }
+
+  const ergebnis = pferde[gewinner];
+  document.getElementById("ergebnis-bild").textContent = ergebnis.bild;
+  document.getElementById("ergebnis-titel").textContent = "Dein Pferd ist " + ergebnis.name + "!";
+  document.getElementById("ergebnis-text").textContent = ergebnis.text;
+
+  zeigeBildschirm("quiz-ergebnis");
+}
+
+</script>
+</body>
+</html>
